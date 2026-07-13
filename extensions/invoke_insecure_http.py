@@ -78,11 +78,5 @@ class InvokeInsecureHttp(FlowFileSource):
             )
 
         except Exception as e:
-            import traceback
-            error = f"{str(e)}\n{traceback.format_exc()}"
-            self.logger.error(error)
-
-            return FlowFileSourceResult(
-                relationship="failure",
-                contents=error
-            )
+            self.logger.error(str(e))
+            raise
