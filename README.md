@@ -2,6 +2,6 @@
 Repository für die Erstellung und Pflege von Custom Prozessoren
 
 # build
-pip install -r requirements.txt -t bw/NAR-INF/bundled-dependencies
-cd bw
+uv run -- pip install -r requirements.txt -t extensions/NAR-INF/bundled-dependencies
+cd extensions
 zip -r ../dist/bw.nar ./*
